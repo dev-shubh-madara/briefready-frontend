@@ -1,4 +1,4 @@
-// BriefReady: the page the client opens from the link.
+// BriefReady: the question page opened from a link.
 // It shows only questions. Nothing is selected in advance, and "Not sure" is always possible.
 "use strict";
 
@@ -64,7 +64,7 @@ function draw(data, unclear = [], sent = false) {
   $("answers").replaceChildren(...data.answered.flatMap((a) => [el("dt", {}, a.question), el("dd", {}, a.answer)]));
   $("intro").hidden = !questions.length || sent;
   $("title").textContent = questions.length ? (sent ? "Thank you" : "A few questions about your project") : "Thank you, that is everything";
-  $("message").textContent = sent ? (questions.length ? "Your answers were sent. The questions below are still open. You can answer them now or talk to your freelancer." : "Your answers were sent. Your freelancer can see them now.") : questions.length ? "" : "There are no open questions right now.";
+  $("message").textContent = sent ? (questions.length ? "Your answers were sent. The questions below are still open. You can answer them now or come back later with the same link." : "Your answers were sent. They are now part of your brief.") : questions.length ? "" : "There are no open questions right now.";
 }
 
 $("form").addEventListener("submit", async (e) => {

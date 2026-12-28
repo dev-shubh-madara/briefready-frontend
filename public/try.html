@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try BriefReady without an account</title>
-<meta name="description" content="Paste a client message and see what is confirmed, unclear or missing.">
+<meta name="description" content="Describe the website you want and see your brief take shape.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,11 +23,11 @@
 </header>
 <main>
   <section class="hero">
-    <div class="intro"><h1>Read the message twice before you price it once</h1>
-    <p class="lead">Paste what your client wrote. BriefReady shows which words are settled, which can mean two different jobs, and what to ask first.</p></div>
+    <div class="intro"><h1>Describe your website. Get a clear brief.</h1>
+    <p class="lead">Write it the way you would say it. BriefReady picks out what is already decided and helps you settle the rest.</p></div>
     <div class="desk" id="desk">
-      <p class="from">Example message from a bakery. Move the glass over it.</p>
-      <p class="big">I need a <button type="button" data-label="Unclear" data-say="To one person modern means white and simple. To another it means dark and full of animation. Ask for two websites they like.">modern</button> website for my bakery <button type="button" data-label="Unclear" data-say="This is not a date. It could be this weekend or next month. Ask which day it must be online.">quickly</button>. Take <button type="button" data-label="Unclear" data-say="A button that opens a chat, or a cart that sends the full order? These are two different jobs with two different prices.">orders on WhatsApp</button>. <button type="button" data-label="Confirmed" data-say="The client said this clearly, so it goes into the brief with their own words as proof.">I will send photos</button>.</p>
+      <p class="from">Example from a bakery. Move the glass over the words.</p>
+      <p class="big">I need a <button type="button" data-label="Unclear" data-say="Modern can be white and simple, or dark and full of animation. Share two websites you like and the design will match your taste.">modern</button> website for my bakery <button type="button" data-label="Unclear" data-say="Pick the day you want to be online. A date helps everyone plan the work around you.">quickly</button>. Take <button type="button" data-label="Unclear" data-say="You can have a button that opens a chat, or a cart that sends you the full order. Choose the one that suits your business.">orders on WhatsApp</button>. <button type="button" data-label="Confirmed" data-say="This is settled. It goes into your brief in your own words.">I will send photos</button>.</p>
       <div class="lens" id="lens" aria-hidden="true"></div>
       <div class="verdict sui-glass sui-glass--frost sui-glass--strong" aria-live="polite"><span class="tag" id="verdict-tag"></span><p id="verdict-text"></p></div>
     </div>
@@ -35,28 +35,28 @@
 
   <section class="try">
     <div>
-      <h2>Try it with a real message</h2>
+      <h2>Try it with your idea</h2>
       <form id="try-form" novalidate>
-        <label for="request">Client's message</label>
-        <textarea id="request" maxlength="8000" placeholder="Paste the message from WhatsApp, email or Instagram"></textarea>
+        <label for="request">What do you want to build?</label>
+        <textarea id="request" maxlength="8000" placeholder="For example: a website for my shop with photos, prices and a contact form"></textarea>
         <p class="error" id="try-error" role="alert"></p>
-        <div class="actions"><button class="sui-btn sui-btn--primary" id="try-button" type="submit">Check this message</button></div>
-        <div class="samples"><span class="note">Or use a sample:</span><button class="plain" type="button" data-sample="bakery">Bakery</button><button class="plain" type="button" data-sample="hinglish">Hinglish</button><button class="plain" type="button" data-sample="clear">Clear request</button></div>
+        <div class="actions"><button class="sui-btn sui-btn--primary" id="try-button" type="submit">See my brief</button></div>
+        <div class="samples"><span class="note">Or start from a sample:</span><button class="plain" type="button" data-sample="bakery">Bakery</button><button class="plain" type="button" data-sample="hinglish">Hinglish</button><button class="plain" type="button" data-sample="clear">School website</button></div>
       </form>
     </div>
-    <div class="box sui-surface result" id="result" aria-live="polite"><h3>Questions for your client</h3><p class="empty">They appear here after you check a message. Nothing is saved until you sign up.</p></div>
+    <div class="box sui-surface result" id="result" aria-live="polite"><h3>Your next steps</h3><p class="empty">They appear here once you describe your idea. Nothing is saved until you sign up.</p></div>
   </section>
 
   <section class="steps">
-    <h2>What stops a wrong price</h2>
+    <h2>What you get</h2>
     <dl>
-      <div><dt>Proof for every point</dt><dd>A point is Confirmed only when the client's exact words are in the message. AI can suggest points, but it cannot give this label.</dd></div>
-      <div><dt>The costly question comes first</dt><dd>Type how many hours the small and the big version would take you. The question with the biggest gap moves to the top.</dd></div>
-      <div><dt>Your client answers on a phone</dt><dd>Send one link. There is nothing to install and no account to make. If the answer is still vague, the point stays open.</dd></div>
+      <div><dt>Your words stay yours</dt><dd>A detail is marked Confirmed only when you said it. Nothing is added to your brief as decided without you.</dd></div>
+      <div><dt>The big decisions come first</dt><dd>You see at most five questions at a time, starting with the ones that change the size of the project the most.</dd></div>
+      <div><dt>Decide together</dt><dd>Share one link with a partner or teammate. They can answer on a phone, with nothing to install and no account to make.</dd></div>
     </dl>
   </section>
 </main>
-<footer><span>Student hackathon project by team Neural_X. Please use sample or anonymous messages.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<footer><span>Student hackathon project by team Neural_X. Please leave out private details.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
 <div id="toast" role="status"></div>
 </body>
 </html>

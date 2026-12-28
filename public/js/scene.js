@@ -56,13 +56,13 @@ function art(draw, height, depth) {
 }
 const RED = '#ff2030', WHITE = '#fff';
 const font = (g,px) => { g.font = `900 ${px}px Archivo, Impact, sans-serif`; };
-function bubble(g) {                              // the client's message
+function bubble(g) {                              // the visitor's idea
   g.lineWidth = 7; g.strokeStyle = WHITE;
   g.beginPath(); g.roundRect(-410,-240,820,430,70); g.stroke();
   g.globalCompositeOperation = 'destination-out'; g.fillRect(-300,180,120,20); g.globalCompositeOperation = 'source-over';
   g.beginPath(); g.moveTo(-300,190); g.lineTo(-330,300); g.lineTo(-180,190); g.stroke();
   g.textBaseline = 'middle'; font(g,86);
-  [[['I need a',0]],[['modern',1],[' site',0]],[['quickly',1]]].forEach((line,i) => {
+  [[['I want a',0]],[['website',1],[' for',0]],[['my shop',1]]].forEach((line,i) => {
     let x = -345; for (const [word,red] of line) { g.fillStyle = red ? RED : WHITE; g.globalAlpha = red ? 1 : .8; g.fillText(word,x,-145+i*122); x += g.measureText(word).width; }
   });
 }
@@ -261,7 +261,7 @@ addEventListener('pageshow', e => { if (e.persisted) { document.body.classList.r
 captions(0);
 (async () => {
   if (gl) {
-    await Promise.race([document.fonts.load('900 100px Archivo','modern'), new Promise(r => setTimeout(r,2500))]).catch(()=>{});
+    await Promise.race([document.fonts.load('900 100px Archivo','website'), new Promise(r => setTimeout(r,2500))]).catch(()=>{});
     const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     prog = {part:program(PART,DOT), blur:program(QUAD,BLUR), comp:program(QUAD,COMP)};

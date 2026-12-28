@@ -18,14 +18,14 @@ async function drawTable() {
   if (view.user && view.tab === "requests") params.set("user_id", view.user.id);
   const d = await api("GET", `/api/admin/${view.tab}?${params}`);
   if (JSON.stringify({ ...view, total: 0 }) !== JSON.stringify({ ...JSON.parse(asked), total: 0 })) return; // an older answer came late
-  const heads = view.tab === "requests" ? ["Request", "User", "Result", "Client link", "Received"] : ["User", "Requests", "Joined", "Last request", ""];
+  const heads = view.tab === "requests" ? ["Request", "User", "Result", "Question page", "Received"] : ["User", "Requests", "Joined", "Last request", ""];
   $("head").replaceChildren(el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h))));
   $("rows").replaceChildren(...d.rows.map((r) => view.tab === "requests"
-    ? el("tr", {}, cell(0, el("button", { class: "plain", type: "button", onclick: () => open(r.id) }, r.title)), cell(1, r.username), cell(1, counts(r.counts)), cell(1, r.has_link ? "Link made" : "No link yet"), cell(1, time(r.created_at)))
+    ? el("tr", {}, cell(0, el("button", { class: "plain", type: "button", onclick: () => open(r.id) }, r.title)), cell(1, r.username), cell(1, counts(r.counts)), cell(1, r.has_link ? "Created" : "Not yet"), cell(1, time(r.created_at)))
     : el("tr", {}, cell(0, el("button", { class: "plain", type: "button", onclick: () => { view.user = r; pick("requests", true); } }, r.username), r.is_admin ? " (admin)" : r.blocked ? " (blocked)" : ""), cell(1, plural(r.requests, "request")), cell(1, `Joined ${day(r.created_at)}`), cell(1, r.last ? `Last ${time(r.last)}` : "No requests yet"),
       cell(1, r.is_admin ? "" : blockButton(r)))));
   $("nothing").hidden = !!d.rows.length;
-  $("nothing").textContent = view.q || view.user ? "Nothing matches this search." : "Nothing here yet. Requests appear as soon as a user checks a message.";
+  $("nothing").textContent = view.q || view.user ? "Nothing matches this search." : "Nothing here yet. Requests appear as soon as a user creates a brief.";
   $("page-note").textContent = `${d.total.toLocaleString("en-IN")} in total. Page ${view.page} of ${d.pages}.`;
   $("back").disabled = view.page <= 1;
   $("forward").disabled = view.page >= d.pages;
@@ -48,8 +48,8 @@ async function open(id) {
     const list = (s) => by(s).length ? [el("h3", { class: `tag-${s}` }, `${s} (${by(s).length})`), el("ul", { class: "answers" }, by(s).map((x) => el("li", {}, x.title, el("span", {}, x.value || x.question || ""))))] : [];
     $("detail").replaceChildren(
       el("header", {}, el("div", {}, el("h2", {}, `Request from ${p.username}`), el("p", { class: "note" }, `Received ${time(p.created_at)}`)), el("button", { class: "sui-btn sui-glass", type: "button", autofocus: true, onclick: () => $("detail").close() }, "Close")),
-      el("h3", {}, "Client's message"), el("p", { class: "original" }, marked(p.text, p.points)),
-      ...(p.history.length ? [el("h3", {}, "Client's answers"), el("ul", { class: "answers" }, p.history.map((h) => el("li", {}, h.answer, el("span", {}, `${h.title}, ${time(h.at)}`))))] : []),
+      el("h3", {}, "What they want"), el("p", { class: "original" }, marked(p.text, p.points)),
+      ...(p.history.length ? [el("h3", {}, "Their answers"), el("ul", { class: "answers" }, p.history.map((h) => el("li", {}, h.answer, el("span", {}, `${h.title}, ${time(h.at)}`))))] : []),
       ...list("Confirmed"), ...list("Unclear"), ...list("Missing"),
       twice(el("button", { class: "plain danger", type: "button" }, "Delete this request"), "Press again to delete it for the user too", async () => { await api("DELETE", `/api/admin/requests/${id}`); $("detail").close(); view.total = null; toast("Deleted"); drawTable(); drawNumbers(); }));
     $("detail").showModal();

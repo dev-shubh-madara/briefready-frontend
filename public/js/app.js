@@ -1,4 +1,4 @@
-// BriefReady: the freelancer's page.
+// BriefReady: the project page.
 // The server decides labels and order. This file shows them and collects edits.
 // common.js has the small helpers: el, api, toast, copy, twice, busy.
 "use strict";
@@ -9,7 +9,7 @@ const byId = (id) => state.points.find((p) => p.id === id);
 const clone = () => state.points.map((p) => ({ ...p }));
 
 function take(d) {
-  Object.assign(state, { id: d.id, title: d.title, text: d.text, points: d.points, ask: d.ask, later: d.later, range: d.range, history: d.history, client: d.client_token, until: d.link_until, ai: d.ai });
+  Object.assign(state, { id: d.id, title: d.title, text: d.text, points: d.points.map((p) => ({ ...p, title: p.title.replace(" from the client", "") })), ask: d.ask, later: d.later, range: d.range, history: d.history, client: d.client_token, until: d.link_until, ai: d.ai });
 }
 
 // Sends edited points to the server, which checks them again before they are shown.
@@ -30,10 +30,10 @@ function show(id, scrollToPoint) {
 }
 
 function proof(p) {
-  if (p.source === "client_answer") return `Client answered: \u201c${p.quote}\u201d`;
-  if (p.source === "freelancer") return "Added by freelancer. The client has not agreed to this yet.";
-  if (p.quote) return el("button", { type: "button", class: "plain", onclick: () => show(p.id) }, `Client wrote: \u201c${p.quote}\u201d`);
-  return "The message does not say.";
+  if (p.source === "client_answer") return `Your answer: \u201c${p.quote}\u201d`;
+  if (p.source === "freelancer") return "Added by hand. Answer it on the question page to confirm it.";
+  if (p.quote) return el("button", { type: "button", class: "plain", onclick: () => show(p.id) }, `You wrote: \u201c${p.quote}\u201d`);
+  return "Not mentioned yet.";
 }
 
 function editor(p) {
@@ -48,7 +48,7 @@ function editor(p) {
   const form = el("form", { class: "edit", onsubmit: async (e) => {
     e.preventDefault();
     const get = (n) => $(`edit-${n}`)?.value.trim() ?? "";
-    if (!get("title")) return void (error.textContent = "Give this point a name.");
+    if (!get("title")) return void (error.textContent = "Give this detail a name.");
     const wanted = mine ? "Unclear" : status.value;
     const quote = mine ? "" : get("quote");
     const points = clone();
@@ -58,17 +58,17 @@ function editor(p) {
       state.editing = "";
       await save(points);
       const now = byId(p.id);
-      if (wanted === "Confirmed" && now?.status !== "Confirmed") toast("Not marked Confirmed, because those words are not in the client's message.");
+      if (wanted === "Confirmed" && now?.status !== "Confirmed") toast("Not marked Confirmed, because those words are not in your text.");
       else toast("Saved");
     } catch (err) {
       state.editing = p.id;
       error.textContent = err.message;
     }
   } },
-    ...field("title", "Name", p.title), ...field("value", "Detail for the brief", p.value, "textarea"),
-    ...(mine ? [] : [el("label", { for: "edit-status" }, "Label"), status, ...field("quote", "Client's words (copy them from the message)", p.quote),
-      el("button", { type: "button", class: "plain", onclick: () => { const s = String(getSelection()).trim(); s ? ($("edit-quote").value = s) : toast("First select some words in the client's message."); }, onmousedown: (e) => e.preventDefault() }, "Use selected words")]),
-    ...field("question", "Question for the client", p.question), error,
+    ...field("title", "Name", p.title), ...field("value", "Detail", p.value, "textarea"),
+    ...(mine ? [] : [el("label", { for: "edit-status" }, "Label"), status, ...field("quote", "Your words (copied from your text)", p.quote),
+      el("button", { type: "button", class: "plain", onclick: () => { const s = String(getSelection()).trim(); s ? ($("edit-quote").value = s) : toast("First select some words in your text."); }, onmousedown: (e) => e.preventDefault() }, "Use selected words")]),
+    ...field("question", "Question to answer", p.question), error,
     el("div", { class: "actions" }, el("button", { class: "sui-btn sui-btn--primary", type: "submit" }, "Save"), el("button", { type: "button", class: "plain", onclick: () => { state.editing = ""; draw(); } }, "Cancel")));
   return form;
 }
@@ -102,12 +102,12 @@ function drawQuestions() {
   const most = Math.max(1, ...state.ask.map(byId).flatMap((p) => [p.small_hours || 0, p.big_hours || 0]));
   $("questions").replaceChildren(...state.ask.map(byId).map((p) => {
     const both = p.small_hours != null && p.big_hours != null;
-    const why = both ? `${hours(Math.abs(p.big_hours - p.small_hours))} at risk if you guess` : p.always ? "Always asked" : p.small && p.big ? "Add your hours to see the risk" : "";
+    const why = both ? `${hours(Math.abs(p.big_hours - p.small_hours))} difference between the two choices` : p.always ? "Every project needs this" : p.small && p.big ? "Working hours, if you know them, show how much this choice changes the project" : "";
     const from = Math.min(p.small_hours, p.big_hours), to = Math.max(p.small_hours, p.big_hours);
     const bar = both ? el("div", { class: "gap", "aria-hidden": "true" }, el("i")) : null;
     if (bar) { bar.firstChild.style.left = `${(from / most) * 100}%`; bar.firstChild.style.width = `${((to - from) / most) * 100}%`; }
     return el("li", {}, el("p", { class: "q" }, p.question), bar, why ? el("p", { class: both ? "why risk" : "why" }, why) : null,
-      state.client ? el("p", { class: "why" }, p.sent ? "In the client link" : "Not in the link yet") : null,
+      state.client ? el("p", { class: "why" }, p.sent ? "On the question page" : "Not on the question page yet") : null,
       p.small && p.big ? el("div", { class: "hours" }, el("label", { for: `${p.id}-small` }, p.small), hourInput(p, "small"), el("label", { for: `${p.id}-big` }, p.big), hourInput(p, "big")) : null);
   }));
   $("later-box").hidden = !state.later.length;
@@ -117,16 +117,16 @@ function drawQuestions() {
   const r = state.range;
   const box = $("range");
   box.replaceChildren();
-  if (!state.ask.length) box.append(el("p", {}, "Nothing left to ask. Read the brief once more before you give a price."));
+  if (!state.ask.length) box.append(el("p", {}, "Everything is decided. Read your brief once more, then share it."));
   if (!r?.points) {
-    if (state.ask.length) box.append(el("p", { class: "note" }, "Type how long each version would take you. The biggest risk moves to the top."));
+    if (state.ask.length) box.append(el("p", { class: "note" }, "Hours are optional. With them, the biggest decision moves to the top."));
     return;
   }
   box.append(el("p", { class: "note" }, "Size of the parts you gave hours for"), el("p", { class: "size" }, r.low === r.high ? hours(r.low) : `${r.low} to ${r.high} hours`));
   const rate = Number(state.rate);
   const money = (h) => "\u20b9" + Math.round(h * rate).toLocaleString("en-IN");
   if (rate > 0) box.append(el("p", {}, r.low === r.high ? money(r.low) : `${money(r.low)} to ${money(r.high)}`));
-  box.append(el("div", { class: "rate" }, el("label", { for: "rate" }, "Your rate per hour in \u20b9"), el("input", { id: "rate", type: "number", min: 0, value: state.rate, onchange: (e) => { state.rate = e.target.value; drawQuestions(); } })));
+  box.append(el("div", { class: "rate" }, el("label", { for: "rate" }, "Rate per hour in \u20b9"), el("input", { id: "rate", type: "number", min: 0, value: state.rate, onchange: (e) => { state.rate = e.target.value; drawQuestions(); } })));
 }
 
 function briefText() {
@@ -135,9 +135,9 @@ function briefText() {
   const out = pick("Confirmed").filter((p) => p.kind === "excluded");
   const open = [...pick("Unclear"), ...pick("Missing")];
   const list = (items, fn) => (items.length ? items.map(fn).join("\n") : "- None yet");
-  const parts = ["PROJECT BRIEF (DRAFT)", "", "Confirmed by the client", list(sure, (p) => `- ${p.title}: ${p.value || p.quote}`)];
+  const parts = ["PROJECT BRIEF (DRAFT)", "", "Confirmed", list(sure, (p) => `- ${p.title}: ${p.value || p.quote}`)];
   if (out.length) parts.push("", "Not included", list(out, (p) => `- ${p.title.replace(/^Not needed: /, "")}`));
-  parts.push("", "To be confirmed", list(open, (p) => `- ${p.title}: To be confirmed${p.source === "freelancer" ? ` (suggested by freelancer: ${p.value || p.title})` : p.quote ? ` (client wrote "${p.quote}")` : ""}`));
+  parts.push("", "To be confirmed", list(open, (p) => `- ${p.title}: To be confirmed${p.source === "freelancer" ? ` (suggested: ${p.value || p.title})` : p.quote ? ` (from your text: "${p.quote}")` : ""}`));
   parts.push("", "Deliverables checklist (confirmed only)", list(sure.filter((p) => p.kind === "feature" || ["build", "pages"].includes(p.field)), (p) => `[ ] ${p.title}: ${p.value || p.quote}`));
   parts.push("", "This is a working summary, not a contract.");
   return parts.join("\n");
@@ -145,7 +145,7 @@ function briefText() {
 
 function questionText() {
   const lines = state.ask.map(byId).map((p, i) => `${i + 1}. ${p.question}${p.small && p.big ? `\n   (a) ${p.small}\n   (b) ${p.big}` : ""}`);
-  return `Hi! Before I give you a price, I have ${lines.length} quick question${lines.length === 1 ? "" : "s"}:\n\n${lines.join("\n")}\n\nIf you are not sure about any of these, just tell me and we can talk.`;
+  return `Open questions for our website:\n\n${lines.join("\n")}`;
 }
 
 function drawLink() {
@@ -155,8 +155,8 @@ function drawLink() {
   if (!state.client) return;
   const open = state.points.filter((p) => p.sent && p.status !== "Confirmed" && p.question).length;
   $("next").hidden = open >= 5 || ![...state.ask, ...state.later].some((id) => !byId(id).sent);
-  $("client-link").value = `${location.origin}/c/${state.client}`;
-  $("link-note").textContent = `Works until ${day(state.until)}. Your client does not see your hours.`;
+  $("client-link").value = $("open-link").href = `${location.origin}/c/${state.client}`;
+  $("link-note").textContent = `Works until ${day(state.until)}. Hours are not shown there.`;
   $("history").replaceChildren(...state.history.map((h) => el("li", {}, h.answer, el("span", {}, `${h.title}, ${time(h.at)}`))));
 }
 
@@ -184,7 +184,7 @@ function go(part) {
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { go(b.dataset.go); scrollTo(0, 0); }));
 
 // ---------- the AI step runs after the first result is already on the screen ----------
-const SAY = { off: "Read with our rules. The AI step is switched off.", used: "Read with rules and AI. Every label was checked against the client's words.", failed: "The AI step did not run. This result uses our rules only." };
+const SAY = { off: "Every detail is checked against your own words.", used: "Your brief is ready. Every detail was checked against your own words.", failed: "Your brief is ready. The extra AI check did not run this time." };
 
 async function runAI() {
   $("retry-ai").hidden = true;
@@ -194,7 +194,7 @@ async function runAI() {
     const d = await api("POST", `/api/projects/${id}/ai`);
     if (state.id !== id) return;
     take(d);
-    $("notice").textContent = SAY[d.ai] + (d.added ? ` It added ${plural(d.added, "point")}.` : "") + (d.rejected ? ` ${plural(d.rejected, "suggestion")} removed, because the words were not in the message.` : "");
+    $("notice").textContent = SAY[d.ai] + (d.added ? ` It added ${plural(d.added, "detail")}.` : "") + (d.rejected ? ` ${plural(d.rejected, "suggestion")} removed, because the words were not in your text.` : "");
   } catch {
     state.ai = "failed";
     $("notice").textContent = SAY.failed;
@@ -221,8 +221,8 @@ async function showHome() {
   $("request").dispatchEvent(new Event("input"));
   const rows = await api("GET", "/api/projects");
   $("none").hidden = !!rows.length;
-  $("none").textContent = "Your checked messages appear here.";
-  $("projects").replaceChildren(...rows.map((r) => el("li", {}, el("a", { href: `/app/${r.id}` }, el("b", {}, r.title), counts(r.counts), el("span", { class: "note" }, r.counts.answers ? `${plural(r.counts.answers, "client answer")}, ${time(r.updated_at)}` : r.has_link ? `Waiting for the client, ${time(r.updated_at)}` : time(r.updated_at))))));
+  $("none").textContent = "Your briefs appear here.";
+  $("projects").replaceChildren(...rows.map((r) => el("li", {}, el("a", { href: `/app/${r.id}` }, el("b", {}, r.title), counts(r.counts), el("span", { class: "note" }, r.counts.answers ? `${plural(r.counts.answers, "answer")}, ${time(r.updated_at)}` : r.has_link ? `Waiting for answers, ${time(r.updated_at)}` : time(r.updated_at))))));
 }
 
 $("request").addEventListener("input", () => { $("count").textContent = `${$("request").value.length.toLocaleString("en-IN")} of 8,000 characters`; $("paste-error").textContent = ""; store.set($("request").value); });
@@ -230,9 +230,9 @@ $("request").addEventListener("input", () => { $("count").textContent = `${$("re
 $("paste-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("request").value;
-  if (text.trim().length < 3) { $("paste-error").textContent = "Paste your client's message first."; $("request").focus(); return; }
+  if (text.trim().length < 3) { $("paste-error").textContent = "Write a few words about your website first."; $("request").focus(); return; }
   try {
-    const d = await busy($("analyse"), "Reading the message...", () => api("POST", "/api/projects", { text }));
+    const d = await busy($("analyse"), "Creating your brief...", () => api("POST", "/api/projects", { text }));
     store.set("");
     history.pushState(null, "", `/app/${d.id}`);
     showProject(d);
@@ -249,21 +249,21 @@ $("leave").addEventListener("submit", async (e) => {
 $("add-point").addEventListener("click", async () => {
   const id = `mine_${Date.now()}`;
   const points = clone();
-  points.push({ id, field: "extra", title: "New point", status: "Unclear", quote: "", value: "", question: "", small: "", big: "", source: "freelancer", kind: "feature", weight: 50 });
+  points.push({ id, field: "extra", title: "New detail", status: "Unclear", quote: "", value: "", question: "", small: "", big: "", source: "freelancer", kind: "feature", weight: 50 });
   try { state.editing = id; await save(points); $("edit-title").select(); } catch (err) { state.editing = ""; toast(err.message); }
 });
 
 async function link(done) {
   try { take(await api("POST", `/api/projects/${state.id}/link`)); draw(); toast(done); } catch (err) { toast(err.message); }
 }
-$("make-link").addEventListener("click", async () => { await busy($("make-link"), "Making link...", () => link("Link is ready to copy")); go("send"); $("link-part").scrollIntoView({ block: "center", behavior: "smooth" }); });
-$("next").addEventListener("click", () => link("Added. Your client can use the same link."));
+$("make-link").addEventListener("click", async () => { await busy($("make-link"), "Preparing...", () => link("Your question page is ready")); go("send"); $("link-part").scrollIntoView({ block: "center", behavior: "smooth" }); });
+$("next").addEventListener("click", () => link("Added to the same question page."));
 
 async function load(quiet) {
   const d = await api("GET", `/api/projects/${state.id}`);
   const more = d.history.length > state.history.length;
   if (more || !quiet) { take(d); draw(); }
-  if (more) toast("New answers from your client");
+  if (more) toast("New answers received");
   else if (!quiet) toast("No new answers yet");
 }
 $("refresh").addEventListener("click", () => load().catch((e) => toast(e.message)));
@@ -274,7 +274,7 @@ $("copy-questions").addEventListener("click", () => copy(questionText(), "Questi
 $("copy-link").addEventListener("click", () => copy($("client-link").value, "Link copied"));
 $("copy-brief").addEventListener("click", () => copy($("brief-text").value, "Brief copied"));
 $("brief-text").addEventListener("input", () => { state.briefEdited = true; });
-$("rebuild").addEventListener("click", () => { state.briefEdited = false; $("brief-text").value = briefText(); toast("Brief rebuilt from the points"); });
+$("rebuild").addEventListener("click", () => { state.briefEdited = false; $("brief-text").value = briefText(); toast("Brief rebuilt"); });
 
 // ---------- start ----------
 addEventListener("popstate", () => location.reload());

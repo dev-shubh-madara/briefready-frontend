@@ -81,18 +81,18 @@ $("try-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("request").value;
   $("try-error").textContent = "";
-  if (text.trim().length < 3) { $("try-error").textContent = "Paste a message first."; $("request").focus(); return; }
+  if (text.trim().length < 3) { $("try-error").textContent = "Write a few words about your website first."; $("request").focus(); return; }
   try {
     const d = await busy($("try-button"), "Reading...", () => api("POST", "/api/try", { text }));
     const n = (s) => d.points.filter((p) => p.status === s).length;
     const find = (id) => d.points.find((p) => p.id === id);
     store.set(text);
     $("result").replaceChildren(
-      el("h3", {}, d.ask.length ? "Ask these first" : "Nothing left to ask"),
+      el("h3", {}, d.ask.length ? "Decide these next" : "Your brief is complete"),
       counts({ confirmed: n("Confirmed"), unclear: n("Unclear"), missing: n("Missing") }),
-      d.ask.length ? el("ol", {}, d.ask.map((id) => el("li", {}, find(id).question))) : el("p", { class: "note" }, "This message settles every point we check. Read it once more before you give a price."),
-      el("p", { class: "note" }, "Sign up to edit the points, add your hours and send these to your client as a link. Your message comes with you."),
-      el("div", { class: "actions" }, el("a", { class: "sui-btn sui-btn--primary", href: "/signup" }, "Continue with this message")));
+      d.ask.length ? el("ol", {}, d.ask.map((id) => el("li", {}, find(id).question))) : el("p", { class: "note" }, "You have covered every point we look for."),
+      el("p", { class: "note" }, "Sign up to save your brief, answer these questions and share it. Your text comes with you."),
+      el("div", { class: "actions" }, el("a", { class: "sui-btn sui-btn--primary", href: "/signup" }, "Continue with my brief")));
     if (innerWidth <= 860) $("result").scrollIntoView({ block: "start", behavior: "smooth" });
   } catch (err) { $("try-error").textContent = err.message; }
 });

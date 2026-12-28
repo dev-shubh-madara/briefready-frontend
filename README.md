@@ -1,8 +1,8 @@
 # BriefReady
 
-Know what your client means before you price it.
+Turn a website idea into a clear brief.
 
-A freelancer pastes a message such as "I need a modern site quickly". BriefReady marks what is **Confirmed**, **Unclear** or **Missing**, shows the client's own words as proof, and says what to ask first. The client answers from one link on a phone, without an account.
+A client describes the website they want in their own words. BriefReady marks what is **Confirmed**, **Unclear** or **Missing**, keeps their words as proof, and shows what to decide next. Open questions can be answered from one link on a phone, without an account. The finished brief gives the freelancer everything needed to plan and price the work.
 
 Built by team Neural_X for the HackTheFuture hackathon. This repo has the website. The API is in [briefready-backend](https://github.com/dev-shubh-madara/briefready-backend).
 
@@ -11,11 +11,11 @@ Built by team Neural_X for the HackTheFuture hackathon. This repo has the websit
 | Address | What it is |
 | --- | --- |
 | `/` | Short 3D front page, ends at the sign-in button |
-| `/try` | Check a message without an account |
+| `/try` | Try it without an account |
 | `/signup`, `/login` | Accounts |
 | `/app` | Your projects |
 | `/admin` | Every request and user, for the admin only |
-| `/c/...` | The page your client opens |
+| `/c/...` | The question page |
 
 Everything is plain HTML, CSS and JavaScript in `public/`. There is no build step.
 
