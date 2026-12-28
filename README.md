@@ -44,6 +44,16 @@ Import this repo with the preset "Other". Put your backend address in the `/api`
 - The particle engine in `scene.js` is adapted from Shubh's [GMS portfolio](https://github.com/dev-shubh-madara/gms-portfolio), also made before it. The shapes and the glass inside the scene are new.
 - Archivo and Source Sans 3 fonts (SIL Open Font License)
 
+## Who did what
+
+Each member fills in their own row with what they really did.
+
+| Member | Part | What I did myself |
+| --- | --- | --- |
+| Udit Kumar | Website pages and design | |
+| Anik Kumar Mahanty | Question page | |
+| Shubh Kumar Mishra | Connection to the API, hosting | |
+
 ## AI help
 
 Most of the code, the first version of the question data and the sample requests were written with Claude, an AI assistant. The team chose the idea and the design, and each member runs, checks and changes their own part.
