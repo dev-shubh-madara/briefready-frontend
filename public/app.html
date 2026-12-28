@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-sui-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your projects | BriefReady</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/shubh-ui.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/work.css">
+<script src="/kit/shubh-ui.js" defer></script>
+<script src="/js/common.js" defer></script>
+<script src="/js/app.js" defer></script>
+</head>
+<body data-private hidden>
+<header class="sui-nav sui-glass sui-glass--frost bar">
+  <a class="brand" href="/">BriefReady</a>
+  <nav aria-label="Main"><span class="who" id="who"></span><a class="plain" id="admin-link" href="/admin" hidden>Admin</a><button class="plain" id="sign-out" type="button">Sign out</button></nav>
+</header>
+<main>
+  <div id="home" hidden>
+    <div class="page-head"><h1>What did your client write?</h1></div>
+    <div class="start">
+      <form class="box sui-surface" id="paste-form" novalidate>
+        <label for="request">Client's message</label>
+        <textarea id="request" maxlength="8000" placeholder="Paste the message from WhatsApp, email or Instagram"></textarea>
+        <p class="error" id="paste-error" role="alert"></p>
+        <div class="under"><button class="sui-btn sui-btn--primary" id="analyse" type="submit">Check this message</button><span class="note" id="count">0 of 8,000 characters</span></div>
+        <p class="note">Remove names and private details first. The BriefReady admin can read this message.</p>
+      </form>
+      <section class="box sui-surface"><h2>Your projects</h2><p class="note" id="none">Loading...</p><ul class="list" id="projects"></ul></section>
+    </div>
+    <details><summary>Delete my account</summary>
+      <form id="leave" class="actions" novalidate><label for="leave-pass">Your password</label><input id="leave-pass" type="password" autocomplete="current-password" maxlength="128"><button class="plain danger" type="submit">Delete my account and all projects</button></form>
+    </details>
+  </div>
+
+  <div id="work" hidden>
+    <div class="page-head"><h1 id="title"></h1></div>
+    <div class="status sui-glass sui-glass--frost" data-sui-noshine>
+      <div><div id="totals"></div><p class="note" id="notice" role="status"></p></div>
+      <div class="actions"><button class="plain" id="retry-ai" type="button" hidden>Try AI again</button><a class="plain" href="/app">All projects</a><button class="sui-btn sui-btn--primary" id="make-link" type="button">Make client link</button></div>
+    </div>
+    <div class="columns">
+      <section class="box sui-surface part part-message stay" tabindex="0" aria-label="Client's message"><h2>Client's message</h2><p class="original" id="original"></p></section>
+      <section class="box sui-surface part part-points"><h2>What we know</h2><div id="points"></div><button class="sui-btn sui-surface" id="add-point" type="button">Add a point</button></section>
+      <section class="box sui-surface part part-ask"><h2>Ask first</h2><ol class="ask" id="questions"></ol><details id="later-box"><summary>Ask later</summary><ul id="later"></ul></details><div class="total" id="range"></div><div class="actions"><button class="plain" id="copy-questions" type="button">Copy questions</button></div></section>
+    </div>
+    <div class="bottom">
+      <section class="box sui-surface part part-send" id="link-part"><h2>Client link</h2>
+        <p class="note" id="no-link">Press "Make client link" and send it on WhatsApp or email. Your client answers without an account.</p>
+        <div id="link-box" hidden>
+          <div class="linkrow"><input id="client-link" readonly aria-label="Client link"><button class="sui-btn sui-btn--primary" id="copy-link" type="button">Copy</button></div>
+          <p class="note" id="link-note"></p>
+          <div class="actions"><button class="plain" id="next" type="button">Add the next questions</button><button class="plain" id="refresh" type="button">Check for answers</button></div>
+          <ul class="answers" id="history"></ul>
+        </div>
+        <button class="plain danger" id="delete-project" type="button">Delete project</button>
+      </section>
+      <section class="box sui-surface part part-send"><h2>Final brief</h2><label class="sui-visually-hidden" for="brief-text">Final brief</label><textarea id="brief-text" spellcheck="false"></textarea><div class="actions"><button class="sui-btn sui-btn--primary" id="copy-brief" type="button">Copy brief</button><button class="plain" id="rebuild" type="button">Rebuild from points</button></div></section>
+    </div>
+    <nav class="jump sui-glass sui-glass--frost sui-glass--strong" aria-label="Parts of this project"><button type="button" data-go="message">Message</button><button type="button" data-go="points">Points</button><button type="button" data-go="ask">Ask</button><button type="button" data-go="send">Send</button></nav>
+  </div>
+</main>
+<footer><span>Student hackathon project by team Neural_X. Please use sample or anonymous messages.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<div id="toast" role="status"></div>
+</body>
+</html>

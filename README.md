@@ -1,0 +1,49 @@
+# BriefReady
+
+Know what your client means before you price it.
+
+A freelancer pastes a message such as "I need a modern site quickly". BriefReady marks what is **Confirmed**, **Unclear** or **Missing**, shows the client's own words as proof, and says what to ask first. The client answers from one link on a phone, without an account.
+
+Built by team Neural_X for the HackTheFuture hackathon. This repo has the website. The API is in [briefready-backend](https://github.com/dev-shubh-madara/briefready-backend).
+
+## Pages
+
+| Address | What it is |
+| --- | --- |
+| `/` | Short 3D front page, ends at the sign-in button |
+| `/try` | Check a message without an account |
+| `/signup`, `/login` | Accounts |
+| `/app` | Your projects |
+| `/admin` | Every request and user, for the admin only |
+| `/c/...` | The page your client opens |
+
+Everything is plain HTML, CSS and JavaScript in `public/`. There is no build step.
+
+- `js/scene.js` draws the 3D points and the glass with WebGL
+- `js/app.js` runs the project page, `js/admin.js` the admin page
+- `css/base.css` holds the colours and buttons
+- `kit/` is Shubh UI. Changes go in our own CSS, not there.
+
+## Run it
+
+Start the backend on port 8000, then:
+
+```
+python dev.py
+```
+
+Open http://127.0.0.1:3000
+
+## Host it on Vercel
+
+Import this repo with the preset "Other". Put your backend address in the `/api` line of `vercel.json`, and add the variable `PROXY_KEY` with the same text as on the backend. Vercel then passes `/api` on, so the browser only ever talks to one address.
+
+## What we used
+
+- [Shubh UI](https://github.com/dev-shubh-madara/shubh-ui), a glass kit Shubh made before this hackathon (MIT)
+- The particle engine in `scene.js` is adapted from Shubh's [GMS portfolio](https://github.com/dev-shubh-madara/gms-portfolio), also made before it. The shapes and the glass inside the scene are new.
+- Archivo and Source Sans 3 fonts (SIL Open Font License)
+
+## AI help
+
+Most of the code, the first version of the question data and the sample requests were written with Claude, an AI assistant. The team chose the idea and the design, and each member runs, checks and changes their own part.
