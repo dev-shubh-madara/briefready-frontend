@@ -1,5 +1,7 @@
 # BriefReady
 
+Live site: https://briefready-tan-gamma.vercel.app
+
 Turn a website idea into a clear brief.
 
 A client describes the website they want in their own words. BriefReady marks what is **Confirmed**, **Unclear** or **Missing**, keeps their words as proof, and shows what to decide next. Open questions can be answered from one link on a phone, without an account. The finished brief gives the freelancer everything needed to plan and price the work.
@@ -43,6 +45,12 @@ Import this repo with the preset "Other". Put your backend address in the `/api`
 - [Shubh UI](https://github.com/dev-shubh-madara/shubh-ui), a glass kit Shubh made before this hackathon (MIT)
 - The particle engine in `scene.js` is adapted from Shubh's [GMS portfolio](https://github.com/dev-shubh-madara/gms-portfolio), also made before it. The shapes and the glass inside the scene are new.
 - Archivo and Source Sans 3 fonts (SIL Open Font License)
+
+## Next: three improvements for Round 3
+
+1. **Scope change check.** Paste a later message and see what is already agreed, what changes and what is new work, with the words from both messages and the extra hours.
+2. **Approved versions.** A page where the brief is approved, locked with its date and downloaded as a PDF. Later edits make a new version and show what changed.
+3. **Hindi and Hinglish from start to finish.** Read Devanagari and mixed messages, ask in the same language, and publish how often the labels are right.
 
 ## Who did what
 
