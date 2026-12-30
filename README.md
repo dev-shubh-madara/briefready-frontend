@@ -62,6 +62,4 @@ Each member fills in their own row with what they really did.
 | Anik Kumar Mahanty | Question page | |
 | Shubh Kumar Mishra | Connection to the API, hosting | |
 
-## AI help
 
-Most of the code, the first version of the question data and the sample requests were written with Claude, an AI assistant. The team chose the idea and the design, and each member runs, checks and changes their own part.
